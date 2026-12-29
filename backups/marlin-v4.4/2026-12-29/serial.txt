@@ -1,0 +1,116 @@
+2026-12-29T23:32:19.141167+01:00 [USB identifier removed]
+>>> M115
+FIRMWARE_NAME:Marlin 2.0.9 (Jul 11 2021 19:03:47) SOURCE_CODE_URL:github.com/MarlinFirmware/Marlin PROTOCOL_VERSION:1.0 MACHINE_TYPE:SOVOL SV01 EXTRUDER_COUNT:1 UUID:[removed]
+Cap:SERIAL_XON_XOFF:0
+Cap:BINARY_FILE_TRANSFER:0
+Cap:EEPROM:1
+Cap:VOLUMETRIC:1
+Cap:AUTOREPORT_POS:0
+Cap:AUTOREPORT_TEMP:1
+Cap:PROGRESS:0
+Cap:PRINT_JOB:1
+Cap:AUTOLEVEL:1
+Cap:RUNOUT:0
+Cap:Z_PROBE:1
+Cap:LEVELING_DATA:1
+Cap:BUILD_PERCENT:0
+Cap:SOFTWARE_POWER:0
+Cap:TOGGLE_LIGHTS:0
+Cap:CASE_LIGHT_BRIGHTNESS:0
+Cap:EMERGENCY_PARSER:0
+Cap:HOST_ACTION_COMMANDS:1
+Cap:PROMPT_SUPPORT:1
+Cap:SDCARD:1
+Cap:REPEAT:0
+Cap:SD_WRITE:1
+Cap:AUTOREPORT_SD_STATUS:0
+Cap:LONG_FILENAME:1
+Cap:THERMAL_PROTECTION:1
+Cap:MOTION_MODES:0
+Cap:ARCS:1
+Cap:BABYSTEPPING:1
+Cap:CHAMBER_TEMPERATURE:0
+Cap:COOLER_TEMPERATURE:0
+Cap:MEATPACK:0
+area:{full:{min:{x:0.0000,y:0.0000,z:0.0000},max:{x:290.0000,y:250.0000,z:310.0000}},work:{min:{x:0.0000,y:0.0000,z:0.0000},max:{x:290.0000,y:250.0000,z:310.0000}}}
+ok
+>>> M105
+ok T:25.92 /0.00 B:25.75 /0.00 @:0 B@:0
+>>> M27
+Not SD printing
+ok
+>>> M503
+echo:  G21    ; Units in mm (mm)
+echo:  M149 C ; Units in Celsius
+echo:; Filament settings: Disabled
+echo:  M200 S0 D1.7500
+echo:; Steps per unit:
+echo: M92 X80.0000 Y80.0000 Z400.0000 E415.0000
+echo:; Maximum feedrates (units/s):
+echo:  M203 X300.0000 Y200.0000 Z12.0000 E120.0000
+echo:; Maximum Acceleration (units/s2):
+echo:  M201 X1000.0000 Y1000.0000 Z500.0000 E5000.0000
+echo:; Acceleration (units/s2): P<print_accel> R<retract_accel> T<travel_accel>
+echo:  M204 P1250.0000 R1250.0000 T1250.0000
+echo:; Advanced: B<min_segment_time_us> S<min_feedrate> T<min_travel_feedrate> J<junc_dev>
+echo:  M205 B20000.0000 S0.0000 T0.0000 J0.0130
+echo:; Home offset:
+echo:  M206 X0.0000 Y0.0000 Z0.0000
+echo:; Unified Bed Leveling:
+echo:  M420 S1 Z10.0000
+Unified Bed Leveling System v1.01 active
+echo:; Active Mesh Slot: 0
+echo:; EEPROM can hold 8 meshes.
+echo:; Material heatup parameters:
+echo:  M145 S0 H210.0000 B60.0000 F0
+echo:  M145 S1 H240.0000 B85.0000 F0
+echo:; PID settings:
+echo:  M301 P20.6380 I1.3062 D81.5201
+echo:; Z-Probe Offset (mm):
+echo:  M851 X-33.5000 Y-3.5000 Z-2.3000
+echo:; Stepper driver current:
+echo:  M906 X800 Y800 Z800
+echo:  M906 T0 E800
+echo:; Driver stepping mode:
+echo:  M569 S1 X Y Z
+echo:  M569 S1 T0 E
+echo:; Filament load/unload lengths:
+echo:  M603 L0.0000 U100.0000
+ok
+>>> M420 V
+Bed Topography Report:
+    (  1,249)                                                              (289,249)
+        0       1       2       3       4       5       6       7       8       9
+ 9 | +0.018  +0.018  +0.026  +0.041  +0.028  +0.055  +0.058  +0.057  +0.057  +0.057
+   |
+ 8 | +0.017  +0.013  +0.010  +0.027  +0.014  +0.041  +0.038  +0.032  +0.032  +0.032
+   |
+ 7 | +0.022  +0.008  -0.006  +0.012  -0.000  +0.027  +0.018  +0.008  +0.008  +0.008
+   |
+ 6 | +0.031  +0.012  -0.006  +0.015  -0.013  +0.014  +0.007  -0.005  -0.005  -0.005
+   |
+ 5 | +0.041  +0.019  -0.003  +0.017  -0.008  +0.010  -0.000  -0.021  -0.021  -0.021
+   |
+ 4 | +0.032  +0.013  -0.006  +0.007  -0.017  +0.005  -0.004  -0.023  -0.023  -0.023
+   |
+ 3 | +0.047  +0.014  -0.019  +0.004  -0.017  +0.005  +0.002  -0.016  -0.016  -0.016
+   |
+ 2 | +0.043  +0.015  -0.013  -0.007  -0.019  +0.002  +0.003  -0.023  -0.023  -0.023
+   |
+ 1 | +0.037  +0.012  -0.014  -0.009  -0.007  +0.006  +0.007  -0.014  -0.014  -0.014
+   |
+ 0 |[+0.037] +0.012  -0.014  -0.009  +0.006  +0.010  +0.010  -0.006  -0.006  -0.006
+        0       1       2       3       4       5       6       7       8       9
+    (  1,  1)                                                              (289,  1)
+Mesh is valid
+Storage slot: 0
+echo:Bed Leveling ON
+echo:Fade Height 10.00
+ok
+>>> M119
+Reporting endstop status
+x_min: open
+y_min: open
+z_min: TRIGGERED
+z_probe: TRIGGERED
+ok
