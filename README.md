@@ -1,26 +1,40 @@
-This repository reflects my effort to create my own configuration of Marlin firmware to use on my Sovol SV01 printer.
-I am currently working on configuration for my new SKR 2 board.
+# Sovol SV01
 
-# SV01-SKR-2 (WIP) - Marlin-SV01 folder
-Firmware for Sovol SV01 with the <b>BigTreeTech SKR 2</b> with the LCD12864 (ender) screen and BL touch. 
-This is a work in progress. Never properly tested.
+Firmware, calibration and hardware notes for a modified Sovol SV01 with a BigTreeTech SKR 2, TMC2209 drivers, BLTouch and a 12864 display.
 
-# SV01-SKR-1.4-Turbo (WIP)
-Firmware for Sovol SV01 with the <b>BigTreeTech SKR 1.4 Turbo</b> with the LCD12864 (ender) screen and BL touch. 
-This is a work in progress. Never properly tested.
+**Current firmware — Marlin v4.4.** This printer runs a custom build of Marlin 2.0.9. The Raspberry Pi can read the board over USB. Klipper integration is in progress. There is no validated Klipper printer configuration or MCU build yet.
 
-# SV01-SKR-e3-mini-1.2
-Firmware for Sovol SV01 with the <b>BigTreeTech SKR E3 Mini v1.2</b> with the LCD12864 (ender) screen and BL touch. Enables Linear Advance. 
-This is a work in progress. It will produce usable prints but my not be 100% error free.
+## Start here
 
-Place the firmware.bin file on the micro sd card, insert it into the skr board and boot. It should flash the firmware.
+| Goal | Files |
+|---|---|
+| Check hardware, travel and probe geometry | [Printer profile](docs/printer-profile.md) |
+| Recover standalone printing | [Marlin source and binary](firmware/marlin/v4.4/) and [settings and mesh recovery](backups/marlin-v4.4/2026-12-29/README.md) |
+| Prepare Klipper | [Pinned source and build notes](firmware/klipper/README.md) |
+| Maintain the Raspberry Pi | [Maintenance and backup guide](docs/maintenance.md) |
+| Review earlier board builds | [Archived configurations](archive/) |
 
-You may need to alter your BL touch to make it work with this board. I will publish pictures of my wiring once the firmware is ready.
+The [original wiring photo](hardware/images/bltouch-wiring.jpg) is historical. Check the installed board and probe wiring before using any pin assignments. The stock SV01 Klipper example targets a different controller.
 
-# Credits
-This version originated as a merge of "thr33thirteen", "prahjister" and "coptertec" versions. Thanks to them for providing a good starting point.<br>
+## Recovery milestones
 
-Correspoding links to mentioned creators: <br>
- thr33thirteen  -> github.com/thr33thirteen/SV01-skr-e3-mini-1.2 <br>
- prahjister     -> github.com/prahjister/BIGTREETECH-SKR-mini-E3 <br>
- coptertec      -> github.com/CopterTec/Marlin-Sovol_SV01 <br>
+- [marlin-v4.4](https://github.com/DeDamis/Sovol-SV01/tree/marlin-v4.4) preserves the original SKR 2 build and directory layout.
+- [marlin-v4.4-snapshot](https://github.com/DeDamis/Sovol-SV01/tree/marlin-v4.4-snapshot) adds the active settings and all 100 UBL mesh points. The compiled defaults differ from the captured motion limits, hotend PID and Z offset.
+
+The snapshot is specific to this machine. Check both Z inputs before homing. The recovery commands have not been tested on hardware.
+
+## Development
+
+Clone with the upstream Klipper checkout included.
+
+```sh
+git clone --recurse-submodules https://github.com/DeDamis/Sovol-SV01.git
+```
+
+Use short-lived branches for changes to either firmware. Keep the v4.4 recovery build intact. A future standalone Marlin port belongs in its own directory under [firmware/marlin](firmware/marlin/).
+
+This repository is public. Keep credentials, raw serial captures, network details, device identifiers, Pi snapshots and personal photos outside Git. Review staged files before publishing. See the [change log](CHANGELOG.md) for milestones.
+
+## Credits
+
+The original Marlin configuration drew on [thr33thirteen](https://github.com/thr33thirteen/SV01-skr-e3-mini-1.2), [prahjister](https://github.com/prahjister/BIGTREETECH-SKR-mini-E3) and [CopterTec](https://github.com/CopterTec/Marlin-Sovol_SV01). See the [project license](LICENSE) and the license in the [upstream Klipper repository](https://github.com/Klipper3d/klipper).

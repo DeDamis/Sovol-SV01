@@ -4,7 +4,7 @@ Captured via USB at 115200 baud on a Raspberry Pi. [Serial transcript](serial.tx
 
 ## What changed from the source defaults
 
-The [source and binary](../../../Marlin-SV01/) at commit `c0c880bf0b2196e33d924472156f5a52edcb8531` are the recovery baseline. The live M115 identity matches Marlin 2.0.9 built Jul 11 2021 at 19:03:47, SOVOL SV01, one extruder, 290 × 250 × 310 mm. This identifies the build without verifying the bytes on the board. The repository firmware.bin SHA-256 is `7d931356dd9fa43797c00d4754e3adfc1d281de1e169657b6281b4b2406b0b78`.
+The [source and binary](../../../firmware/marlin/v4.4/) at commit `c0c880bf0b2196e33d924472156f5a52edcb8531` are the recovery baseline. The live M115 identity matches Marlin 2.0.9 built Jul 11 2021 at 19:03:47, SOVOL SV01, one extruder, 290 × 250 × 310 mm. This identifies the build without verifying the bytes on the board. The repository firmware.bin SHA-256 is `7d931356dd9fa43797c00d4754e3adfc1d281de1e169657b6281b4b2406b0b78`.
 
 | Setting | Compiled default | Active on printer |
 |---|---|---|
@@ -16,7 +16,7 @@ The [source and binary](../../../Marlin-SV01/) at commit `c0c880bf0b2196e33d9244
 
 Both M503 reports agree. These are active values. EEPROM and previous G-code can both affect them. Their source and persistence across power cycles are unknown. Recalibrate Z and reassess motion limits for Klipper.
 
-The following match the [printer profile](../../../PRINTER_PROFILE.md) and source defaults.
+The following match the [printer profile](../../../docs/printer-profile.md) and source defaults.
 
 - G21, M149, M200 — millimeters, Celsius, volumetric extrusion off, 1.75 mm filament.
 - M92, M205, M206 — 80/80/400/415 steps per mm, 20000 µs minimum segment time, zero minimum feedrates, 0.013 mm junction deviation and zero home offsets.
@@ -26,7 +26,7 @@ The following match the [printer profile](../../../PRINTER_PROFILE.md) and sourc
 
 ## Mesh and sensor observations
 
-UBL v1.01 was enabled with a valid 10 × 10 mesh, slot 0 selected and 10 mm fade. The [UBL export routine](../../../Marlin-SV01/Marlin/src/feature/bedlevel/ubl/ubl_G29.cpp) treats G29 S-1 as a report. The G29 I999 and M421 lines in its response were output only. All 100 unique points agree with both M420 V maps at display precision. Values range from −0.0225 to +0.0583 mm. The reports cannot distinguish measured points from filled or manually edited ones.
+UBL v1.01 was enabled with a valid 10 × 10 mesh, slot 0 selected and 10 mm fade. The [UBL export routine](../../../firmware/marlin/v4.4/Marlin/src/feature/bedlevel/ubl/ubl_G29.cpp) treats G29 S-1 as a report. The G29 I999 and M421 lines in its response were output only. All 100 unique points agree with both M420 V maps at display precision. Values range from −0.0225 to +0.0583 mm. The reports cannot distinguish measured points from filled or manually edited ones.
 
 M27 reported no SD print. M105 reported nozzle 25.92 °C and bed 25.75 °C, both targets and outputs zero. M119 reported X/Y open and **z_min and z_probe TRIGGERED**. Probe position and switch actuation were unobserved. Verify the wiring and input transitions before homing.
 

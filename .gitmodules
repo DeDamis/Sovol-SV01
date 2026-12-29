@@ -1,0 +1,3 @@
+[submodule "Klipper-SV01/klipper"]
+	path = firmware/klipper/upstream
+	url = https://github.com/Klipper3d/klipper.git

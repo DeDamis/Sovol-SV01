@@ -181,3 +181,27 @@ cmake-build-*
 
 #Python
 __pycache__
+
+# Local captures, host state and private deployment settings
+/.codex-attachments/
+/private/
+/printer_data/
+**/sv01-backups/
+.env
+.env.*
+!.env.example
+*.local.cfg
+*.local.conf
+moonraker.conf
+secrets.*
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+*.log
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+# Existing reviewed snapshots remain tracked.
+/backups/

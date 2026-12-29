@@ -1,6 +1,6 @@
 # Sovol SV01 · SKR 2 · v4.4
 
-Use [Marlin-SV01](Marlin-SV01/) at [c0c880b](https://github.com/DeDamis/Marlin_firmware_SV01/commit/c0c880bf0b2196e33d924472156f5a52edcb8531) as the working baseline. The owner reports **v4.4** on startup. The [boot graphic](Marlin-SV01/Marlin/_Bootscreen.h) reads v4.4 and matches the bitmap in the committed binary byte for byte. The live firmware identity and build timestamp match. The two other board directories are archives.
+Use [Marlin v4.4](../firmware/marlin/v4.4/) at [c0c880b](https://github.com/DeDamis/Sovol-SV01/commit/c0c880bf0b2196e33d924472156f5a52edcb8531) as the working baseline. The owner reports **v4.4** on startup. The [boot graphic](../firmware/marlin/v4.4/Marlin/_Bootscreen.h) reads v4.4 and matches the bitmap in the committed binary byte for byte. The live firmware identity and build timestamp match. The two other board directories are archives.
 
 **These are firmware defaults.** Flash-backed EEPROM can override them, and print G-code can change active settings. Keep live observations separate from this baseline.
 
@@ -54,7 +54,7 @@ One part-cooling channel on PB7 scales full `M106 S255` to **128/255 PWM**. Keep
 
 ## Live verification record
 
-[29 December 2026 backup and comparison](backups/marlin-v4.4/2026-12-29/README.md) includes the active settings and all 100 UBL points. The live Z offset was **−2.300 mm**. Feedrate limits, acceleration and hotend PID also differed from defaults. Both Z inputs reported triggered. Verify their behavior before homing.
+[29 December 2026 backup and comparison](../backups/marlin-v4.4/2026-12-29/README.md) includes the active settings and all 100 UBL points. The live Z offset was **−2.300 mm**. Feedrate limits, acceleration and hotend PID also differed from defaults. Both Z inputs reported triggered. Verify their behavior before homing.
 
 | Command | What to compare |
 |---|---|
@@ -66,6 +66,6 @@ Capture these before resetting or saving anything. `M502` replaces active settin
 
 ## Source references
 
-- [Main configuration](Marlin-SV01/Marlin/Configuration.h), [advanced configuration](Marlin-SV01/Marlin/Configuration_adv.h), [build environment](Marlin-SV01/platformio.ini) and [board pins](Marlin-SV01/Marlin/src/pins/stm32f4/pins_BTT_SKR_V2_0_common.h)
-- [Probe reach](Marlin-SV01/Marlin/src/module/probe.h), [mesh bounds](Marlin-SV01/Marlin/src/inc/Conditionals_post.h), [fan scaling](Marlin-SV01/Marlin/src/module/planner.cpp) and [settings storage](Marlin-SV01/Marlin/src/module/settings.cpp)
-- [firmware.bin](Marlin-SV01/firmware.bin) SHA-256 `7d931356dd9fa43797c00d4754e3adfc1d281de1e169657b6281b4b2406b0b78`
+- [Main configuration](../firmware/marlin/v4.4/Marlin/Configuration.h), [advanced configuration](../firmware/marlin/v4.4/Marlin/Configuration_adv.h), [build environment](../firmware/marlin/v4.4/platformio.ini) and [board pins](../firmware/marlin/v4.4/Marlin/src/pins/stm32f4/pins_BTT_SKR_V2_0_common.h)
+- [Probe reach](../firmware/marlin/v4.4/Marlin/src/module/probe.h), [mesh bounds](../firmware/marlin/v4.4/Marlin/src/inc/Conditionals_post.h), [fan scaling](../firmware/marlin/v4.4/Marlin/src/module/planner.cpp) and [settings storage](../firmware/marlin/v4.4/Marlin/src/module/settings.cpp)
+- [firmware.bin](../firmware/marlin/v4.4/firmware.bin) SHA-256 `7d931356dd9fa43797c00d4754e3adfc1d281de1e169657b6281b4b2406b0b78`
