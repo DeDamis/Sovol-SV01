@@ -19,25 +19,45 @@ audit() {
 }
 audit | tee "$backup/audit.txt"
 umask 022
-cat > "$backup/idle" <<'PY'
-#!/usr/bin/python3 -I
-import json, sys, urllib.request
-def query(path):
-    with urllib.request.urlopen("http://127.0.0.1:7125/" + path, timeout=5) as response:
-        return json.load(response)["result"]
-try:
-    info = query("printer/info")
-    if info["state"] != "ready":
+# Resolve the printer account at install time, without storing credentials.
+{
+  echo '#!/usr/bin/python3 -I'
+  python3 -I -c 'import pwd,sys; print("SOCKET_PATH =", repr(pwd.getpwnam(sys.argv[1]).pw_dir + "/printer_data/comms/moonraker.sock"))' "$admin"
+  cat <<'PY'
+import json, socket, sys, time
+def query(method, params=None):
+    deadline=time.monotonic()+5
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(5)
+        s.connect(SOCKET_PATH)
+        s.sendall(json.dumps(dict(jsonrpc="2.0",method=method,params=params or {},id=1)).encode()+b'\x03')
+        buf=b''
+        while True:
+            s.settimeout(max(0.01,deadline-time.monotonic()))
+            chunk=s.recv(65536)
+            if not chunk or time.monotonic()>deadline or len(buf)>2097152:
+                raise RuntimeError("No valid response")
+            buf+=chunk
+            while b'\x03' in buf:
+                raw,buf=buf.split(b'\x03',1)
+                msg=json.loads(raw)
+                if msg.get("id")==1:
+                    return msg["result"]
+def idle():
+    if query("printer.info")["state"]!="ready":
+        return False
+    status=query("printer.objects.query",{"objects":{"print_stats":["state"],"idle_timeout":["state"],"extruder":["target"],"heater_bed":["target"]}})["status"]
+    return (status["print_stats"]["state"] in ("standby","complete","cancelled")
+            and status["idle_timeout"]["state"]=="Idle"
+            and all(status[h]["target"]==0 for h in ("extruder","heater_bed")))
+if __name__=="__main__":
+    try:
+        sys.exit(0 if idle() else 1)
+    except Exception:
+        print("Printer status unavailable, skipping upgrades",file=sys.stderr)
         sys.exit(1)
-    status = query("printer/objects/query?print_stats&idle_timeout&extruder=target&heater_bed=target")["status"]
-    safe = (status["print_stats"]["state"] in ("standby", "complete", "cancelled")
-            and status["idle_timeout"]["state"] == "Idle"
-            and all(status[h]["target"] == 0 for h in ("extruder","heater_bed")))
-    sys.exit(0 if safe else 1)
-except Exception as exc:
-    print("Printer status unavailable, skipping upgrades:", exc)
-    sys.exit(1)
 PY
+} > "$backup/idle"
 install -m 755 "$backup/idle" /usr/local/sbin/sv01-idle
 /usr/local/sbin/sv01-idle || { echo "Cannot confirm printer idle"; exit 1; }
 apt-get update --error-on=any

@@ -12,6 +12,7 @@ Firmware, calibration and hardware notes for a modified Sovol SV01 with a BigTre
 | Recover standalone printing | [Marlin source and binary](firmware/marlin/v4.4/) and [settings and mesh recovery](backups/marlin-v4.4/2026-12-29/README.md) |
 | Prepare Klipper | [Pinned source and build notes](firmware/klipper/README.md) |
 | Maintain the Raspberry Pi | [Maintenance and backup guide](docs/maintenance.md) |
+| Access Mainsail | [Network policy](docs/network.md) and [HTTPS sign-in service](raspberry-pi/session/README.md) |
 | Review earlier board builds | [Archived configurations](archive/) |
 
 The [original wiring photo](hardware/images/bltouch-wiring.jpg) is historical. Check the installed board and probe wiring before using any pin assignments. The stock SV01 Klipper example targets a different controller.

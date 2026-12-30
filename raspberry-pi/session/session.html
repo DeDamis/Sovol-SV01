@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SV01 · {% if logout %}Sign out{% else %}Sign in{% end %}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;
+background:#111519;color:#f5f7fa;font:16px/1.5 system-ui,sans-serif}
+main{width:min(92vw,410px);padding:32px;background:#1c2229;border:1px solid #36404b;border-radius:14px}
+header{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:.08em}
+header b{color:#69dbc4}h1{font-size:26px;margin:26px 0 8px}p,small{color:#b9c3cf}
+label{display:block;margin:18px 0 6px;font-size:14px}input,button{width:100%;border-radius:7px;
+padding:12px;font:inherit}input{background:#101418;color:white;border:1px solid #586674}
+:focus-visible{outline:3px solid #7cdccb;outline-offset:3px}
+button{margin:24px 0 16px;border:0;background:#69dbc4;color:#082a27;font-weight:700;cursor:pointer}
+a{color:#8ce5d2}[role=alert]{color:#ffb69e}
+</style>
+<main>
+<header><b>SV01</b> / MAINSAIL</header>
+{% if logout %}
+<h1>Sign out of Mainsail?</h1>
+<p>This closes the session in this browser. A running print will continue.</p>
+<form action="/signout" method="post"><button>Sign out</button></form>
+<a href="/">Return to Mainsail</a>
+{% else %}
+<h1>Sign in to Mainsail</h1>
+<p>Use your Moonraker account.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% end %}
+<form action="/signin" method="post">
+<label for="user">Username</label>
+<input id="user" name="username" autocomplete="username" autocapitalize="off" required>
+<label for="pw">Password</label>
+<input id="pw" name="password" type="password" autocomplete="current-password" required>
+<button>Sign in</button>
+</form>
+<small>Sessions last 12 hours. Visit <a href="/signout">/signout</a> to end this session.</small>
+{% end %}
+</main>
+</html>

@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-30
+
+- Documented the Pi firewall, SSH access policy and private HTTPS certificate lifecycle.
+- Added the Mainsail sign-in service, Nginx locations and an isolated session test.
+- Switched the update guard to Moonraker's local socket so unattended checks need no stored credential.
+
 ## 2026-12-29
 
 - Renamed the repository to Sovol-SV01 and the default branch to main. Historical board configurations moved to archive.

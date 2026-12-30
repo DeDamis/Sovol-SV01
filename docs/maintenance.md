@@ -20,6 +20,12 @@ sudo bash ~/sv01-maintenance.sh printer-host "${SSH_CONNECTION%% *}"
 
 The script saves selected system settings and an audit under /root, prints effective SSH settings and firewall rules, updates APT packages without removals and installs unattended-upgrades. It limits automatic installation to Debian trixie-security, disables automatic reboots and checks printer state when the daily upgrade service starts. A job started after that check can overlap the upgrade. If the status check fails, investigate before manually patching. Recheck the guard after enabling Moonraker login.
 
+## Moonraker login and updates
+
+The update guard uses the [local Moonraker Unix socket](https://moonraker.readthedocs.io/en/latest/external_api/introduction/#unix-socket-connection) under the printer account's home directory. It needs no stored API key or password. Protect access to that account and socket.
+
+The guard blocks upgrades while Klipper is unconfigured, disconnected or in an error state. During setup, review pending security patches manually while the machine is idle. After installation, run `sudo /usr/local/sbin/sv01-idle` and check the exit code. Zero permits updates. Any other status blocks them.
+
 ## Monthly maintenance
 
 1. While idle, take a fresh backup and refresh Update Manager. Review Raspberry Pi kernel, Mainsail repository and application changes separately. Apply urgent fixes sooner.
@@ -28,5 +34,7 @@ The script saves selected system settings and an audit under /root, prints effec
 4. Review `sudo nft list ruleset`, `sudo ss -lntup` and Moonraker authorization. Avoid forwarding printer ports to the internet. Confirm access from each intended client after any authentication changes.
 
 ## Recovery
+
+See the [network recovery checklist](network.md) before changing addresses, SSH or TLS. The daily snapshot omits the firewall, custom service files and TLS private key. Keep a separate private recovery copy of those settings and plan to reissue certificates if the key is lost.
 
 Use `tar -tzf ARCHIVE` to inspect a snapshot. Extract as an unprivileged user with `tar -xzf ARCHIVE -C EMPTY_DIRECTORY` into a fresh private directory. Compare files first. Restore selected files to their original paths and check the linked macros. Keep heaters off and verify the machine configuration before restarting Klipper. These are configuration snapshots only. They omit the operating system, Moonraker database, Wi-Fi credentials, SSH keys and print files.

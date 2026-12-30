@@ -1,0 +1,23 @@
+[Unit]
+Description=SV01 Mainsail session broker
+After=moonraker.service
+[Service]
+User=@ACCOUNT@
+Group=www-data
+RuntimeDirectory=sv01-session
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/home/@ACCOUNT@/moonraker-env/bin/python -I -B /opt/sv01-session/session.py /run/sv01-session/broker.sock
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+LimitCORE=0
+[Install]
+WantedBy=multi-user.target
