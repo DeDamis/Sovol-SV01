@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- Aligned the Klipper submodule with the running Pi host at `v0.14.0-20-g57330fa0a`. The SKR 2 still runs Marlin.
 - Documented the Pi firewall, SSH access policy and private HTTPS certificate lifecycle.
 - Added the Mainsail sign-in service, Nginx locations and an isolated session test.
 - Switched the update guard to Moonraker's local socket so unattended checks need no stored credential.

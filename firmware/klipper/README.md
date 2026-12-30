@@ -1,6 +1,6 @@
 # Klipper for the modified Sovol SV01
 
-[Klipper3d/klipper](https://github.com/Klipper3d/klipper) is a Git submodule in `upstream/`. The initial pin is [v0.14.0](https://github.com/Klipper3d/klipper/tree/v0.14.0) at `c9559fa04ec6b11fb1a9a1610903546319fcf310`. Use the same checkout for the Linux host and the SKR 2 firmware build. Keep our future printer configuration and macros outside the submodule in `firmware/klipper/config/`.
+[Klipper3d/klipper](https://github.com/Klipper3d/klipper) is a Git submodule in `upstream/`. The development baseline is [`v0.14.0-20-g57330fa0a`](https://github.com/Klipper3d/klipper/commit/57330fa0a5b9e7d8ea73984a616f0a9f91470476), 20 commits after the v0.14.0 release. This matches the running Raspberry Pi host as verified on 2026-12-30. Keep printer configuration and macros outside the submodule in `firmware/klipper/config/`.
 
 ## Get the pinned source
 
@@ -8,10 +8,24 @@ From the parent repository root after cloning or pulling, run
 
 ```sh
 git submodule update --init --recursive -- firmware/klipper/upstream
-git -C firmware/klipper/upstream describe --tags --always
+git -C firmware/klipper/upstream describe --tags --always --dirty
+git rev-parse HEAD:firmware/klipper/upstream
 ```
 
-Git records an exact commit. A detached HEAD inside the submodule is expected. To upgrade, review the upstream release notes, check out the chosen tag inside the submodule, then stage the changed submodule pointer in the parent repository.
+Git records an exact commit. A detached HEAD inside the submodule is expected. The Pi tracks the upstream development branch independently. Updating this repository does not update the Pi, and a host update can move ahead of this pin.
+
+## Check alignment before an MCU build
+
+Run these commands in the Pi's SSH session.
+
+```sh
+git -C ~/klipper rev-parse HEAD
+git -C ~/klipper status --porcelain
+git -C ~/klipper describe --tags --always --dirty
+grep '^Git version:' ~/printer_data/logs/klippy.log | tail -1
+```
+
+Compare the full host SHA with the parent repository's recorded submodule SHA. Check for an empty status and a matching version in the running host's startup log. If they differ, review the intervening changes and reconcile the versions before building. Record the chosen pin and build settings together. Use the same source revision for the host and the SKR 2 build.
 
 ## Before building
 
