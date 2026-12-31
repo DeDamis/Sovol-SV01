@@ -2,7 +2,7 @@
 
 Firmware, calibration and hardware notes for a modified Sovol SV01 with a BigTreeTech SKR 2, TMC2209 drivers, BLTouch and a 12864 display.
 
-**Current firmware — Marlin v4.4.** This printer runs a custom build of Marlin 2.0.9. The Raspberry Pi can read the board over USB. Klipper integration is in progress. There is no validated Klipper printer configuration or MCU build yet.
+**Current firmware — Marlin v4.4.** This printer runs a custom build of Marlin 2.0.9. The Raspberry Pi can read the board over USB. The Klipper MCU configuration passed a test build. Printer configuration, flashing and hardware commissioning are pending.
 
 ## Start here
 
