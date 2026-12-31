@@ -31,7 +31,7 @@ Use [Marlin v4.4](../firmware/marlin/v4.4/) at [c0c880b](https://github.com/DeDa
 
 ## BLTouch and Unified Bed Leveling
 
-- Dedicated probe input PE4, servo PE5, 5 V mode selected in configuration. Actual wiring and probe mode remain unverified.
+- Dedicated probe input PE4, servo PE5, 5 V mode selected in configuration. The [stationary tests](marlin-diagnostics.md#bltouch-manual-trigger-test) verified deployment and contact detection under Marlin. The electrical output voltage was not measured.
 - Default `M851` offset from nozzle to probe is **X −33.5, Y −3.5, Z 0 mm**. Capture the calibrated Z offset before changing firmware. Z babystepping updates the probe offset.
 - Three probes per point, fans paused during probing, 10 mm probing margin. XY probing travel 133 mm/s, fast/slow Z 4/2 mm/s.
 - UBL uses a **10 × 10** mesh with 1 mm inset and 10 mm fade height. `G28` restores the previous leveling state. If leveling was off, homing leaves it off. Check the active slot and mesh before choosing start G-code.
@@ -51,6 +51,22 @@ Use [Marlin v4.4](../firmware/marlin/v4.4/) at [c0c880b](https://github.com/DeDa
 These are firmware limits and menu presets. The installed hotend, heat break and bed ratings are unverified. Thermal protection is enabled for both heaters. Cold extrusion threshold is 170 °C, with a 200 mm single-extrusion limit. Hotend idle protection has a 180 °C trigger, 10-minute timeout and zero targets for both heaters.
 
 One part-cooling channel on PB7 scales full `M106 S255` to **128/255 PWM**. Keep the slicer's normal 0–100% range to avoid applying the reduction twice. Both preheat presets request zero fan. No dedicated E0 auto-fan pin or controller fan is configured. Verify actual fan wiring before changing these settings.
+
+### Fan measurements under Marlin v4.4
+
+The owner identified both fans as [Noctua NF-A4x20 FLX](https://www.noctua.at/en/products/nf-a4x20-flx/specifications) units rated for 12 V. On 31 December 2026 the owner measured a steady **11.8 V** at the hotend fan feed downstream of FAN4. The part-cooling readings below were taken near the capacitor on the fan side.
+
+| LCD fan request | Approximate PB7 duty from Marlin scaling | Part-cooling meter reading |
+|---|---:|---:|
+| 10% | 5% | ~8 V |
+| 50% | 25% | ~10.5 V |
+| 100% | 50% | 11.4 V |
+
+The readings support a stepped-down supply from FAN3 with FAN0 switching the part-cooling return. The [31 December diagnostics and binary analysis](marlin-diagnostics.md) establish **1 kHz hardware PWM** on PB7 in the archived firmware. The precise wiring, peak voltage, live waveform and fan RPM remain unverified. These readings cannot establish a safe higher duty limit.
+
+Under Marlin the part fan started from rest three times out of three at 10%, the lowest request tested, and stopped fully at zero. Buzzing decreased from 10% to 20% and was masked by airflow at 30%. The hotend fan stayed steady during the descending test.
+
+For initial Klipper testing, preserve the 1 ms hardware PWM period, 128/255 ceiling (`max_power: 0.502`) and disabled startup boost (`kick_start_time: 0.0`). Repeat the start, speed and stop checks before printing.
 
 ## Live verification record
 

@@ -9,6 +9,7 @@ Firmware, calibration and hardware notes for a modified Sovol SV01 with a BigTre
 | Goal | Files |
 |---|---|
 | Check hardware, travel and probe geometry | [Printer profile](docs/printer-profile.md) |
+| Review board identification, stationary tests and fan PWM | [Marlin diagnostics](docs/marlin-diagnostics.md) |
 | Recover standalone printing | [Marlin source and binary](firmware/marlin/v4.4/) and [settings and mesh recovery](backups/marlin-v4.4/2026-12-29/README.md) |
 | Prepare Klipper | [Pinned source and build notes](firmware/klipper/README.md) |
 | Maintain the Raspberry Pi | [Maintenance and backup guide](docs/maintenance.md) |
